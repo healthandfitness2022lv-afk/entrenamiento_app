@@ -33,6 +33,15 @@ Todo cuelga de `users/{uid}` en Firestore. Subcolecciones y colecciones usadas: 
 4. Perfil/reportes: `TrainingIdentityService` mezcla `workouts_logged` (días realizados reemplazan lo planificado) con `planned_workouts`; los reportes se exportan a PDF/imagen.
 - Reglas de dominio (PROJECT_CONTEXT.md): no duplicar logs, no recalcular fatiga sin pedirlo, preservar históricos, UI sin afectar lógica.
 
+## Informe semanal con marca (T-004, diseño)
+Informe de una semana (lunes a domingo) por atleta, con la marca del entrenador, compartible como PDF o PNG con `share_plus` (WhatsApp, galería, descarga en web).
+- Entrada en la UI: botón "Informe semanal" en el appbar de `UnifiedWeeklyReviewScreen`, que abre una hoja con "Compartir PDF", "Compartir imagen" y "Configurar marca" (`ReportBrandScreen`).
+- Capas:
+  1. `WeeklyReportLoader` (adaptador): reutiliza el `TrainingReviewCalculator` que la pantalla ya corrió y llama a `FatigueRecalculationService.recalculate` (sin persistir) para la fatiga de cierre. Arma un `WeeklyReportInput` con datos primitivos.
+  2. `WeeklyReportComposer.compose` (puro, sin Firestore ni Flutter): adherencia, series/kg, RPE, carga por músculo, RM estimados destacados (Epley, `WorkoutRMService.estimate1RM`) y fatiga por músculo → `WeeklyReportData`.
+  3. `WeeklyReportPdfService` (paquete `pdf`): un solo renderizador con dos formatos de página: A4 (PDF) y tarjeta vertical 9:16 rasterizada a PNG con `Printing.raster` (imagen).
+- Marca: `ReportBrand` (nombre, color hex, logo) en `shared_preferences` (clave `report_brand_v1`, JSON), solo en el dispositivo. No toca Firestore ni reglas. Para que el entrenador suba su propio logo hace falta un selector de archivos: ver ADR-004 (PROPUESTA).
+
 ## Integraciones externas
 - Firebase Auth + Firestore (reglas en consola; `firestore.indexes.json` versionado; no hay `firestore.rules` en el repo: cualquier cambio de reglas es decisión crítica).
 - Hosting web en `build/web` (despliegue manual por el humano).
