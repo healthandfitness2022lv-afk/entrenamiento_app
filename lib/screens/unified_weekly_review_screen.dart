@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:share_plus/share_plus.dart';
 import '../widgets/body_heatmap.dart';
+import '../widgets/weekly_report_share_sheet.dart';
 import '../models/muscle_catalog.dart';
 import '../services/report_service.dart';
 import '../services/training_imbalance_service.dart';
@@ -160,6 +161,10 @@ class _UnifiedWeeklyReviewScreenState extends State<UnifiedWeeklyReviewScreen>
   final ScrollController _muscleTableVerticalController = ScrollController();
   bool _loading = true;
 
+  // Último cálculo de la semana, reutilizado por el informe semanal con marca
+  // (T-004) para no recalcular. Null mientras carga.
+  TrainingReviewCalculator? _lastCalc;
+
   // Captura de "resumen + perfil + carga real" de Cumplimiento como PNG (ver
   // _exportComplianceSummaryPng). No incluye RPE/tendencia/alertas/
   // progresión/detalle diario — solo el tramo pedido.
@@ -278,6 +283,7 @@ class _UnifiedWeeklyReviewScreenState extends State<UnifiedWeeklyReviewScreen>
     await calc.run();
     if (!mounted) return;
     setState(() {
+      _lastCalc = calc;
       dailyLoads = calc.dailyLoads;
       totalLoad = calc.totalLoad;
       exerciseTypeLoad = calc.exerciseTypeLoad;
@@ -495,6 +501,20 @@ class _UnifiedWeeklyReviewScreenState extends State<UnifiedWeeklyReviewScreen>
           ],
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.ios_share),
+            tooltip: "Informe semanal",
+            onPressed:
+                (_loading || _lastCalc == null)
+                    ? null
+                    : () => WeeklyReportShareSheet.show(
+                      context,
+                      athleteId: _athleteId,
+                      athleteName: _athleteName,
+                      weekStart: startOfWeek,
+                      calc: _lastCalc!,
+                    ),
+          ),
           IconButton(
             icon: const Icon(
               Icons.picture_as_pdf_outlined,
