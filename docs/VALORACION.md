@@ -36,7 +36,7 @@
 | Reportes de atleta/periodo, PDF y export de stories | Reportes extensos, PDF, imágenes compartibles | 40 | 1.000.000 | 2026-11-15 | inicial |
 | Scripts de datos y tests | ~56 scripts Node, 5 suites de test | 20 | 500.000 | 2026-11-15 | inicial |
 | T-001 Documentación de arquitectura | ARCHITECTURE.md, comandos, valoración inicial | 8 | 200.000 | 2026-11-15 | #6 |
-| T-004 Informe semanal con marca del entrenador | Composición pura de datos semanales, marca local (nombre/color/logo app), PDF A4 + tarjeta PNG 1080x1920 compartibles, pantalla de marca, 3 suites de test | 28 | 700.000 | 2026-11-29 | #PRNUM |
+| T-004 Informe semanal con marca del entrenador | Composición pura de datos semanales, marca local (nombre/color/logo app), PDF A4 + tarjeta PNG 1080x1920 compartibles, pantalla de marca, 3 suites de test | 28 | 700.000 | 2026-11-29 | #13 |
 
 ## Notas
 - Horas de módulos iniciales son estimaciones por tamaño de código (~57.800 líneas Dart) y complejidad; no son mediciones.
