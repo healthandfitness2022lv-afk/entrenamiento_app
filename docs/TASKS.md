@@ -8,7 +8,7 @@ Prioridad: P0 (urgente) · P1 · P2. Solo el humano mueve tareas a `HECHA` (al h
 | T-001 | P1 | HECHO | Completar ARCHITECTURE.md inspeccionando el código real | claude/T-001-architecture-valoracion | Solo docs; sin tests (flutter no disponible en sesión); QA automático en PR | https://github.com/healthandfitness2022lv-afk/entrenamiento_app/pull/6 | $20.450.000 (incl. inicial) |
 | T-002 | P2 | PENDIENTE | Diagnóstico de calidad: análisis estático y tests, registrar fallos como tareas | — | — | — | por estimar |
 | T-003 | P2 | PENDIENTE | Análisis comercial (sales): cliente objetivo, propuesta de valor, precios y 3 mejoras prioritarias | — | — | — | por estimar |
-| T-004 | P1 | EN_CURSO | Informe semanal con marca del entrenador, compartible por WhatsApp | claude/T-004-informe-semanal-marca | 2026-11-29: inicio. Definida en PR #9 (T-003); Plan → architect | — | por estimar |
+| T-004 | P1 | EN_CURSO | Informe semanal con marca del entrenador, compartible por WhatsApp | claude/T-004-informe-semanal-marca | 2026-11-29: diseño listo (ARCHITECTURE §Informe semanal). Logo propio requiere image_picker → ADR-004 PROPUESTA; v1 con logo Ninguno/App. Siguiente: developer | — | por estimar |
 ## Detalle de tareas
 
 ### T-001 — Completar ARCHITECTURE.md
