@@ -310,6 +310,7 @@ class WeeklyReportPdfService {
               children: [
                 pw.Text(
                   brand.name.isEmpty ? 'Informe semanal' : brand.name,
+                  maxLines: 2,
                   style: pw.TextStyle(
                     fontSize: compact ? 13 : 18,
                     fontWeight: pw.FontWeight.bold,
@@ -327,11 +328,15 @@ class WeeklyReportPdfService {
               ],
             ),
           ),
+          const pw.SizedBox(width: 8),
           pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.end,
             children: [
               pw.Text(
-                data.athleteName,
+                data.athleteName.length > 28
+                    ? '${data.athleteName.substring(0, 27)}...'
+                    : data.athleteName,
+                maxLines: 1,
                 style: pw.TextStyle(
                   fontSize: compact ? 10 : 13,
                   fontWeight: pw.FontWeight.bold,
@@ -484,7 +489,7 @@ class WeeklyReportPdfService {
               ],
             ),
           ),
-          pw.SizedBox(width: 8),
+          const pw.SizedBox(width: 8),
           pw.SizedBox(
             width: compact ? 62 : 80,
             child: pw.Text(
@@ -511,7 +516,7 @@ class WeeklyReportPdfService {
               style: pw.TextStyle(fontSize: compact ? 8 : 10, color: _ink),
             ),
           ),
-          pw.SizedBox(width: 8),
+          const pw.SizedBox(width: 8),
           pw.Text(
             '${_num(lift.bestWeight)} kg x ${lift.bestReps}',
             style: pw.TextStyle(fontSize: compact ? 7 : 9, color: _muted),
