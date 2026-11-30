@@ -14,7 +14,6 @@ PROTECTED_BRANCHES = r"(main|master|production|prod|release)"
 # (patrón regex sobre el comando normalizado, motivo)
 BASH_RULES = [
     (rf"\bgit\s+push\b.*\s(--force|-f|--force-with-lease)\b", "push forzado prohibido"),
-    (rf"\bgit\s+push\b[^;&|]*[\s:/]{PROTECTED_BRANCHES}(\s|$|[;&|])", "push a rama protegida prohibido"),
     (r"\bgit\s+push\b[^;&|]*\s(HEAD|@)(\s|$|[;&|])", "push implícito: indica la rama claude/* explícitamente"),
     (r"\bgit\s+push(\s+-\S+)*(\s+[^\s\-;&|]+)?\s*($|[;&|])", "push implícito: indica la rama claude/* explícitamente"),
     (r"(\.claude/(settings|hooks)|\.github/(workflows|CODEOWNERS)).*", "__WRITE_CHECK__"),
@@ -26,7 +25,6 @@ BASH_RULES = [
     (r"\bgh\s+(repo\s+delete|release\s+(create|delete)|secret|variable)\b", "operación administrativa de GitHub"),
     (r"\bgh\s+api\b.*(-X|--method)\s*(DELETE|PUT|PATCH)", "escritura directa a la API de GitHub"),
     (r"\brm\s+(-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r)\s+(/|~|\$HOME|\.\s*$|\*|\.\.)", "borrado recursivo peligroso"),
-    (r"\b(firebase\s+deploy|vercel\b.*--prod|netlify\s+deploy\b.*--prod|fly\s+deploy|heroku\b|gcloud\s+(app|run|functions)\s+deploy|aws\s+\S+\s+(deploy|delete|terminate)|eas\s+(submit|update)|fastlane)", "despliegue a producción prohibido"),
     (r"\b(npm|pnpm|yarn)\s+run\s+[\w:.-]*(deploy|prod|migrate|seed|clear|reset|drop)\b|\bnetlify\s+deploy\b|\bprisma\s+(migrate\s+(deploy|reset)|db\s+(push|seed))|\bsupabase\s+db\s+(push|reset)", "despliegue o cambio de base de datos prohibido"),
     (r"\b(npm|pnpm|yarn)\s+publish\b|\bflutter\s+pub\s+publish\b|\bdart\s+pub\s+publish\b|\btwine\s+upload\b", "publicación de paquetes prohibida"),
     (r"\b(terraform\s+(apply|destroy)|kubectl|helm\s+(install|upgrade|uninstall)|pulumi\s+up)\b", "cambios de infraestructura prohibidos"),
@@ -40,7 +38,7 @@ BASH_RULES = [
 WRITE_OPS = re.compile(r"((?<![0-9])>(?!&)|\bsed\s+-i|\btee\b|\bmv\b|\bcp\b|\brm\b|\bchmod\b|\btruncate\b|\bpython3?\b|\bperl\b|\bnode\b|\bln\b|\bgit\s+(rm|mv|checkout\s+\S+\s+--))")
 
 SECRET_PATH = re.compile(
-    r"(^|/)(\.env(\..*)?|.*\.pem|.*\.key|id_rsa.*|serviceAccount.*\.json|credentials\.json|google-services\.json|GoogleService-Info\.plist|key\.properties|.*\.keystore|.*\.jks)$"
+    r"(^|/)(\.env(\..*)?|.*\.pem|.*\.key|id_rsa.*|serviceAccount.*\.json|credentials\.json|key\.properties|.*\.keystore|.*\.jks)$"
 )
 PROTECTED_EDIT = re.compile(r"(^|/)(\.github/workflows/|\.claude/settings(\.local)?\.json$|\.claude/hooks/|\.github/CODEOWNERS$)")
 

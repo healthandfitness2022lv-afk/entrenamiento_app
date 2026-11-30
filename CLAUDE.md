@@ -41,3 +41,14 @@ Máximo **una tarea por ejecución**. Si el presupuesto de la tarea se agota, de
 - Tests: 5 suites en `test/`. Scripts `scripts/*.mjs` tocan datos reales: no ejecutar.
 - Hay instrucciones previas del proyecto en `CLAUDE.previo.md`: léelas.
 - Desplegar está prohibido para los agentes (lo hace el humano).
+
+## Permisos ampliados por el dueño (prevalecen sobre "Límites" y "Ciclo de trabajo")
+- Desplegar a Firebase está PERMITIDO cuando el usuario lo pida en el chat o en el prompt de una tarea programada creada por él.
+- Subir a GitHub está PERMITIDO, incluida `main`, indicando siempre la rama: `git push origin <rama>`. Nunca `--force`.
+- Cada deploy debe ser SIEMPRE la última versión:
+  1. Haz commit de todo lo pendiente y push de la rama de trabajo.
+  2. `git checkout main` y `git pull origin main` (o la rama que indique el usuario).
+  3. Compila desde cero: `flutter build web --release` (Flutter) o el build del proyecto.
+  4. `firebase deploy` (con `--only` / `--account` si el proyecto lo requiere).
+  5. Verifica la URL publicada y anota en `docs/RUNLOG.md` el hash del commit desplegado y la URL.
+- Lo demás de "Límites" sigue vigente: no tocar datos reales, secretos, borrar recursos ni publicar paquetes.
